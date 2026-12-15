@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE — Espaço de Apoio, Informação e Inclusão</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#090d14;
+    color:#f2f6fc;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  :focus-visible{
+    outline:3px solid #ffd21f;
+    outline-offset:3px;
+    border-radius:8px;
+  }
+
+  /* Header e Navegação */
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(9,13,20,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #222e42;
+  }
+  .nav-wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-size:1.25rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:#fff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .badge{
+    background:#ffd21f;
+    color:#090d14;
+    font-size:.8rem;
+    font-weight:800;
+    padding:3px 9px;
+    border-radius:999px;
+  }
+  nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:#cbd5e1;
+    text-decoration:none;
+    font-weight:600;
+    font-size:.95rem;
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid transparent;
+  }
+  nav a:hover{
+    color:#fff;
+    background:#131b29;
+    border-color:#26354d;
+  }
+
+  /* Layout principal */
+  main{
+    max-width:1040px;
+    margin:0 auto;
+    padding:28px 20px 64px;
+  }
+  .hero{
+    background:linear-gradient(160deg,#121c2d 0%,#0c121d 100%);
+    border:1px solid #24334a;
+    border-radius:24px;
+    padding:32px 24px;
+    margin-bottom:36px;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    line-height:1.18;
+    letter-spacing:-.025em;
+  }
+  .lead{
+    margin:0 0 22px;
+    color:#b8c5d8;
+    max-width:66ch;
+    font-size:1.05rem;
+  }
+  .actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-weight:700;
+    padding:12px 18px;
+    border-radius:12px;
+    border:1px solid #2b3c57;
+    background:#152033;
+    color:#f2f6fc;
+    cursor:pointer;
+    font-size:1rem;
+  }
+  .btn.pri{
+    background:#ffd21f;
+    color:#090d14;
+    border-color:#ffd21f;
+  }
+  .btn:hover{filter:brightness(1.06)}
+
+  section{margin-bottom:40px}
+  h2{
+    margin:0 0 8px;
+    font-size:1.5rem;
+    letter-spacing:-.02em;
+  }
+  .sub{
+    margin:0 0 18px;
+    color:#9fb0c7;
+  }
+
+  /* Cards */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .card{
+    background:#0f1623;
+    border:1px solid #212f45;
+    border-radius:18px;
+    padding:20px;
+  }
+  .card h3{
+    margin:0 0 8px;
+    font-size:1.15rem;
+    color:#ffd21f;
+  }
+  .card p{
+    margin:0;
+    color:#cbd5e1;
+    font-size:.98rem;
+  }
+
+  /* Ferramenta interativa de rotina visual */
+  .routine-box{
+    background:#0f1623;
+    border:1px solid #212f45;
+    border-radius:20px;
+    padding:22px;
+  }
+  .routine-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .routine-controls input{
+    flex:1;
+    min-width:220px;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #2b3c57;
+    background:#090d14;
+    color:#fff;
+    font:inherit;
+  }
+  .steps{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:10px;
+  }
+  .steps li{
+    background:#131d2e;
+    border:1px solid #263752;
+    border-radius:14px;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .steps li.done{
+    opacity:.6;
+    text-decoration:line-through;
+  }
+  .step-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .num{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#ffd21f;
+    color:#090d14;
+    font-weight:800;
+    display:grid;
+    place-items:center;
+    flex:none;
+    font-size:.9rem;
+  }
+  .small-btn{
+    padding:7px 11px;
+    border-radius:9px;
+    border:1px solid #324666;
+    background:#1a2840;
+    color:#e2e8f0;
+    font-size:.85rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .small-btn.del{
+    border-color:#5c2932;
+    background:#2a1318;
+    color:#fca5a5;
+  }
+
+  /* Perguntas frequentes */
+  details{
+    background:#0f1623;
+    border:1px solid #212f45;
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:700;
+    cursor:pointer;
+    color:#f8fafc;
+  }
+  details p{
+    margin:10px 0 0;
+    color:#cbd5e1;
+  }
+
+  footer{
+    border-top:1px solid #222e42;
+    padding:24px 20px;
+    text-align:center;
+    color:#94a3b8;
+    font-size:.92rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="#topo">
+      <span>Portal TE</span>
+      <span class="badge">Transtorno do Espectro Autista</span>
+    </a>
+    <nav aria-label="Navegação do site">
+      <a href="#sobre">O que é o TE</a>
+      <a href="#apoio">Apoio e direitos</a>
+      <a href="#rotina">Rotina visual</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <h1>Informação clara, acolhimento e organização para o dia a dia no espectro autista</h1>
+    <p class="lead">
+      Um site simples e acessível para publicar orientações sobre o Transtorno do Espectro Autista (TEA),
+      direitos, previsibilidade e ferramentas práticas de rotina no GitHub Pages.
+    </p>
+    <div class="actions">
+      <a class="btn pri" href="#rotina">Criar rotina visual</a>
+      <a class="btn" href="#sobre">Explorar conteúdos</a>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>O que é o Transtorno do Espectro Autista (TE / TEA)</h2>
+    <p class="sub">Cada pessoa autista tem características, interesses e necessidades próprias.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Comunicação e interação</h3>
+        <p>Pode haver formas diretas, literais ou alternativas de se comunicar, além de diferentes níveis de conforto em situações sociais.</p>
+      </article>
+      <article class="card">
+        <h3>Sensorialidade</h3>
+        <p>Sons altos, luzes intensas, texturas ou cheiros podem gerar sobrecarga sensorial ou busca por estímulos específicos.</p>
+      </article>
+      <article class="card">
+        <h3>Previsibilidade e hiperfocos</h3>
+        <p>Rotinas claras ajudam a reduzir a ansiedade, enquanto hiperfocos trazem repertório, dedicação e alegria genuína.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="apoio">
+    <h2>Apoio, escola e direitos</h2>
+    <p class="sub">Base para adaptar o conteúdo à sua comunidade, família ou projeto.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Adaptações no dia a dia</h3>
+        <p>Avisos antecipados antes de mudanças de plano, espaços calmos e instruções objetivas tornam ambientes mais acolhedores.</p>
+      </article>
+      <article class="card">
+        <h3>Educação e trabalho</h3>
+        <p>Planos individualizados, clareza de combinados e respeito ao tempo de processamento favorecem a participação plena.</p>
+      </article>
+      <article class="card">
+        <h3>Rede de acolhimento</h3>
+        <p>Profissionais de saúde, famílias, educadores e a própria pessoa autista constroem juntos o melhor suporte.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="rotina">
+    <h2>Construtor de rotina visual</h2>
+    <p class="sub">Adicione passos claros para o dia e marque conforme forem concluídos (salvo automaticamente no navegador).</p>
+
+    <div class="routine-box">
+      <form class="routine-controls" id="form-passo">
+        <input type="text" id="input-passo" placeholder="Ex.: Tomar café da manhã e separar a mochila" aria-label="Novo passo da rotina" required>
+        <button class="btn pri" type="submit">Adicionar passo</button>
+      </form>
+
+      <ul class="steps" id="lista-passos" aria-label="Passos da rotina"></ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>Como publicar este arquivo no GitHub?</summary>
+      <p>Crie um repositório no GitHub, envie este arquivo como <strong>index.html</strong>, acesse <strong>Settings &gt; Pages</strong> e ative a publicação a partir da branch principal (<strong>main</strong>).</p>
+    </details>
+    <details>
+      <summary>Posso editar os textos e cores?</summary>
+      <p>Sim. Todo o HTML, CSS e JavaScript estão reunidos neste único arquivo para facilitar alterações rápidas sem depender de instalação.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  Feito para rodar como site estático no GitHub Pages · Edite livremente para o seu projeto.
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'portal_te_rotina_v1';
+  const form = document.getElementById('form-passo');
+  const input = document.getElementById('input-passo');
+  const lista = document.getElementById('lista-passos');
+
+  const padrao = [
+    { texto: 'Acordar e conferir a agenda do dia', feito: false },
+    { texto: 'Preparar fones ou pausa sensorial se necessário', feito: false },
+    { texto: 'Seguir para a atividade principal com aviso prévio de 10 min', feito: false }
+  ];
+
+  function carregar(){
+    try{
+      const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return Array.isArray(salvo) && salvo.length ? salvo : padrao;
+    }catch(_){
+      return padrao;
+    }
+  }
+
+  let passos = carregar();
+
+  function salvar(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(passos)); }catch(_){}
+  }
+
+  function render(){
+    lista.innerHTML = '';
+    passos.forEach((item, idx) => {
+      const li = document.createElement('li');
+      if(item.feito) li.classList.add('done');
+
+      const left = document.createElement('div');
+      left.className = 'step-left';
+
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = String(idx + 1);
+
+      const txt = document.createElement('span');
+      txt.textContent = item.texto;
+
+      left.append(num, txt);
+
+      const btns = document.createElement('div');
+      btns.style.display = 'flex';
+      btns.style.gap = '6px';
+
+      const btnFeito = document.createElement('button');
+      btnFeito.type = 'button';
+      btnFeito.className = 'small-btn';
+      btnFeito.textContent = item.feito ? 'Desfazer' : 'Concluir';
+      btnFeito.addEventListener('click', () => {
+        passos[idx].feito = !passos[idx].feito;
+        salvar();
+        render();
+      });
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'small-btn del';
+      btnDel.textContent = 'Remover';
+      btnDel.addEventListener('click', () => {
+        passos.splice(idx, 1);
+        salvar();
+        render();
+      });
+
+      btns.append(btnFeito, btnDel);
+      li.append(left, btns);
+      lista.appendChild(li);
+    });
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const texto = input.value.trim();
+    if(!texto) return;
+    passos.push({ texto, feito: false });
+    input.value = '';
+    salvar();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
